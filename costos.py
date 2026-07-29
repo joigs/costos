@@ -8,6 +8,7 @@ import calendar
 import html
 import hashlib
 import bcrypt
+from pdf_export import dialogo_exportar_pdf
 from datetime import date, datetime, timedelta
 from sqlalchemy import text
 import extra_streamlit_components as stx
@@ -421,14 +422,16 @@ def mostrar_calendario():
     if st.session_state.calendario_anio not in anios_disponibles:
         st.session_state.calendario_anio = anios_disponibles[-1]
 
-    cab_izq, cab_der = st.columns([5, 1])
+    cab_izq, cab_pdf, cab_der = st.columns([4, 1, 1])
     with cab_izq:
         st.markdown(f"<div class='session-pill'>Sesión: {html.escape(usuario_actual['real_name'])}</div>", unsafe_allow_html=True)
+    with cab_pdf:
+        if st.button("📄 Exportar PDF", use_container_width=True, key="abrir_pdf"):
+            dialogo_exportar_pdf()
     with cab_der:
         if st.button("Cerrar sesión", use_container_width=True, key="cerrar_sesion_calendario"):
             st.session_state.logout_requested = True
             st.rerun()
-
     col_a, col_b, col_c, col_d = st.columns([1, 1, 1, 1])
     with col_a:
         if st.button("Costos", use_container_width=True):
