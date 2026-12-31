@@ -416,7 +416,7 @@ def mostrar_calendario():
 
     anio_actual = date.today().year
     anio_minimo = min(anio_actual, 2025)
-    anio_maximo = max(anio_actual, 2025)
+    anio_maximo = max(anio_actual, 2025) + 1
     anios_disponibles = list(range(anio_minimo, anio_maximo + 1))
 
     if st.session_state.calendario_anio not in anios_disponibles:
